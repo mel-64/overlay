@@ -1,0 +1,14 @@
+<pkgmetadata>
+  <maintainer type="person">
+    <email>admin@melthecat.dev</email>
+  </maintainer>
+  <upstream>
+    <doc>https://docs.rs/rustnet-monitor</doc>
+    <remote-id type="github">domcyrus/rustnet</remote-id>
+  </upstream>
+  <use>
+    <flag name="ebpf">add ebpf support</flag>
+    <flag name="kubernetes">add kubernetes support</flag>
+    <flag name="landlock">add landlock support</flag>
+  </use>
+</pkgmetadata>
