@@ -39,7 +39,7 @@ curl -fsSL "$mirror/metadata/license-mapping.conf" \
 [[ ! -f "$src_dir/Cargo.lock" ]] && cargo generate-lockfile -m "$src_dir/Cargo.toml"
 
 uv tool run pycargoebuild -i "$new_file" \
-    --fill-crates # Fill in CRATES variable instead of creating vendor tarball
+    --fill-crates \ # Fill in CRATES variable instead of creating vendor tarball
     -d "$workdir/dist" \
     -l "$workdir/license-mapping.conf" \
     --no-manifest \
