@@ -29,7 +29,12 @@ zcat "$work/eclass-manifest.gz" | awk '$2 ~ /\.eclass$/ {print $2}' \
 printf 'masters =\nthin-manifests = true\nrepo-name = %s\n' "$repo_name" > "$work/metadata/layout.conf"
 printf '%s\n' "$repo_name" > "$work/profiles/repo_name"
 printf '%s\n' "$category" > "$work/profiles/categories"
-printf 'ARCH="amd64"\nCHOST="x86_64-pc-linux-gnu"\n' > "$work/profiles/default/make.defaults"
+printf """
+ARCH="amd64"
+CHOST="x86_64-pc-linux-gnu"
+FETCHCOMMAND="/usr/bin/curl --retry \${URI} -o \${DISTDIR}/\${FILE}"
+RESUMECOMMAND="/usr/bin/curl --retry -C - \${URI} -o \${DISTDIR}/\${FILE}"
+""" > "$work/config/make.conf"
 
 cp "$package_dir"/*.ebuild "$package_dir/Manifest" "$work/$category/$pkg/"
 
@@ -42,7 +47,6 @@ location = $work
 EOF
 
 ln -s "$work/profiles/default" "$work/config/make.profile"
-echo -n "" > "$work/config/make.conf"
 
 (cd "$work" && uv tool run pkgdev manifest \
     --config "$work/config" -d "$distdir" "$category/$pkg")
